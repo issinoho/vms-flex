@@ -48,6 +48,9 @@ file covers the rules and the pitfalls.
 - **libfl is built twice** (VSI C's default `/NAMES=UPPERCASE` and `/NAMES=AS_IS`), so a
   scanner compiled either way finds `yywrap`. MMS does not notice a change of `/NAMES`:
   CLEAN first.
+- **`DECC$STDIO_CTX_EOL`** is enabled in `vms_crtl_init.c`: without it the CRTL writes each
+  unbuffered `putc`/`fputc`/small `fwrite` on stdout/stderr as its own record, so `flex -t > file`
+  gave a scanner one character per record.
 - **Kit:** product `FLEX` requires `M4`; ships `FLEX.EXE`, `LIBFL.OLB`,
   `LIBFL_AS_IS.OLB`, `FLEXLEXER.H`, and the manual as `FLEX.TXT` (from `flex.info-*`).
 
