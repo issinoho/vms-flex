@@ -32,9 +32,9 @@ compile and link test sent to VSI C on the node, and MMS builds the result.
 
 ## Status
 
-**Released: [v2.6.4-vms1](https://github.com/issinoho/vms-flex/releases/tag/v2.6.4-vms1).**
-**Next: v2.6.4-vms2** (x86-64 kit built, tested and install-checked; the IA64 kit follows when its
-build node is reachable). The same code with one fix: `flex -t scanner.l > file` (or `PIPE`, `DEFINE/USER
+**Released: [v2.6.4-vms2](https://github.com/issinoho/vms-flex/releases/tag/v2.6.4-vms2)** for x86-64.
+IA64 stays on [v2.6.4-vms1](https://github.com/issinoho/vms-flex/releases/tag/v2.6.4-vms1) until its
+build node is reachable. vms2 is the same code with one fix: `flex -t scanner.l > file` (or `PIPE`, `DEFINE/USER
 SYS$OUTPUT`, a batch log) no longer writes the scanner one character per record. The C RTL writes
 each unbuffered `putc`/`fputc`/small `fwrite` on stdout and stderr as its own record;
 `vms_crtl_init.c` now sets `DECC$STDIO_CTX_EOL`, so it writes a record per line (a site can still
@@ -46,7 +46,7 @@ override it with the logical name). On x86-64 the scanner from `flex -t` is 1757
 | Builds | yes (vms1) | yes (vms2) |
 | Smoke test: generate a scanner (flex runs m4) with a header, compile it, link it with `LIBFL` and `LIBFL_AS_IS` and run it, `-t` to a redirected `SYS$OUTPUT`, scanner error and missing m4 give error statuses, no temporary files left | 11/11 (vms1) | 11/11 (vms2) |
 | Kit install (with the M4 kit), generate, link and run a scanner from the kit, remove | clean (vms1) | clean (vms2) |
-| PCSI kit (`FLEX`, requires `M4`) | `ISSINOHO-I64VMS-FLEX-V0206-4E1-1.PCSI` (vms1) | `ISSINOHO-X86VMS-FLEX-V0206-4E2-1.PCSI` (`V2.6-4E2`, vms2) |
+| PCSI kit (`FLEX`, requires `M4`) | [v2.6.4-vms1](https://github.com/issinoho/vms-flex/releases/tag/v2.6.4-vms1): `ISSINOHO-I64VMS-FLEX-V0206-4E1-1.PCSI` (`V2.6-4E1`) | [v2.6.4-vms2](https://github.com/issinoho/vms-flex/releases/tag/v2.6.4-vms2): `ISSINOHO-X86VMS-FLEX-V0206-4E2-1.PCSI` (`V2.6-4E2`) |
 
 ## Installing the kit
 
@@ -57,7 +57,7 @@ the release's `SHA256SUMS`. A kit downloaded through a non-VMS system loses its 
 format, so restore that first, then install it:
 
 ```
-$ SET FILE/ATTRIBUTE=(RFM:FIX,LRL:8192,MRS:8192,RAT:NONE) ISSINOHO-*-FLEX-V0206-4E*-1.PCSI
+$ SET FILE/ATTRIBUTE=(RFM:FIX,LRL:8192,MRS:8192,RAT:NONE) ISSINOHO-*-FLEX-V0206-4E2-1.PCSI
 $ PRODUCT INSTALL FLEX /PRODUCER=ISSINOHO /SOURCE=dev:[dir]
 $ @FLEX$ROOT:[000000]FLEX$SETUP.COM
 $ flex -o wc.c FLEX$ROOT:[DOC]WC.L
