@@ -35,6 +35,12 @@ static const struct feature features[] = {
   { "DECC$UNIX_PATH_BEFORE_LOGNAME", 1 },
   /* Allow other processes to read files grep has open.  */
   { "DECC$FILE_SHARING", 1 },
+  /* Write a record per line on stdout and stderr, not per call.  Without
+     this the C RTL writes each unbuffered putc, fputc or small fwrite as
+     its own record, so output redirected to a file (PIPE ... > file,
+     DEFINE/USER SYS$OUTPUT, a batch log) comes out one character per
+     record.  A site can still override it with the logical name.  */
+  { "DECC$STDIO_CTX_EOL", 1 },
 };
 
 static void
